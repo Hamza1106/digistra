@@ -31,7 +31,7 @@ export default function Identicon({ name }) {
     <svg className="identicon" viewBox="0 0 5 5" aria-hidden="true">
       {cells.map((c, i) => (
         <rect key={i} x={c.x + 0.06} y={c.y + 0.06} width="0.88" height="0.88" rx="0.12"
-          fill="var(--accent)" opacity={c.opacity} style={{ '--i': i }} />
+          fill="var(--accent-text)" opacity={c.opacity} style={{ '--i': i }} />
       ))}
     </svg>
   )

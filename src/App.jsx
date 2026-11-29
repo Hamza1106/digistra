@@ -38,8 +38,20 @@ const terminal = [
 export default function App() {
   const [active, setActive] = useState(null)
   const [scrolled, setScrolled] = useState(false)
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme)
   const close = useCallback(() => setActive(null), [])
   useReveal()
+
+  const toggleTheme = () => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = nextTheme
+    setTheme(nextTheme)
+    try {
+      localStorage.setItem('digistra-theme', nextTheme)
+    } catch {
+      // The theme still switches when browser storage is unavailable.
+    }
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30)
@@ -64,6 +76,16 @@ export default function App() {
             <a href="#process">Process</a>
             <a href="#team">Team</a>
             <a href={wa} target="_blank" rel="noreferrer" className="btn btn-sm">Start a project</a>
+            <button
+              type="button"
+              className="theme-toggle"
+              aria-label="Dark theme"
+              aria-pressed={theme === 'dark'}
+              title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              onClick={toggleTheme}
+            >
+              <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={19} />
+            </button>
           </nav>
         </div>
       </header>

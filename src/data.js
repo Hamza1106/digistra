@@ -61,7 +61,7 @@ export const stats = [
 ]
 
 export const contact = {
-  whatsapp: '923000000000', // your number with country code, without +
+  whatsapp: '923173542787', // your number with country code, without +
   email: 'hello@digistra.pk',
   city: 'Sukkur, Pakistan',
 }
@@ -106,7 +106,7 @@ export const team = [
     photo: '',
   },
   {
-    name: 'Inamullah',
+    name: 'Inamullah M.',
     role: 'Technical / Development Lead',
     focus: ['System architecture', 'Development', 'Quality control'],
     photo: '',
