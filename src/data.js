@@ -1,55 +1,39 @@
-// ============================================================
-//  EDIT YOUR TESTIMONIALS HERE
-//  1. Put your video files in the  public/videos/  folder
-//  2. Set "video" to the file path, e.g. "/videos/client1.mp4"
-//  3. (Optional) "poster" = thumbnail image, e.g. "/videos/client1.jpg"
-//  Leave video: '' empty until the video is ready — the card shows "Coming soon".
-// ============================================================
-
 export const testimonials = [
   {
     id: 1,
-    name: 'Client Name',
-    role: 'Owner',
-    business: 'Restaurant, Sukkur',
-    service: 'Website + WhatsApp AI Assistant',
-    quote: 'Orders now come straight to WhatsApp, and every customer gets an instant reply.',
-    result: '+40% online orders',
-    video: '', // e.g. '/videos/client1.mp4'
-    poster: '',
+    name: 'Khalil Ahmad',
+    service: 'Business Management Software',
+    summary: 'Khalil shares how he uses custom software to keep track of accounts and stock.',
+    captions: [{ src: '/captions/1.en.vtt', lang: 'en', label: 'English translation' }],
+    video: '/1.mp4',
+    poster: '/posters/1.jpg',
   },
   {
     id: 2,
-    name: 'Client Name',
-    role: 'Director',
-    business: 'Training Institute, Sukkur',
-    service: 'Admissions Portal',
-    quote: 'Registrations and fee records finally live in one dashboard instead of five registers.',
-    result: '10 hrs saved weekly',
-    video: '',
-    poster: '',
+    name: 'Muhammad Faizan',
+    role: 'Co-proprietor',
+    business: 'Ubaid Cosmetics, Sukkur',
+    service: 'Retail Accounts Software',
+    summary: 'Ubaid Cosmetics moved its sales and accounts from handwritten notebooks to a system built for the shop.',
+    captions: [{ src: '/captions/2.en.vtt', lang: 'en', label: 'English translation' }],
+    video: '/2.mp4',
+    poster: '/posters/2.jpg',
   },
   {
     id: 3,
-    name: 'Client Name',
-    role: 'Manager',
-    business: 'Clinic, Sukkur',
-    service: 'Appointment System',
-    quote: 'Patients book their own slots online, so the front desk is no longer overwhelmed.',
-    result: '2x faster bookings',
-    video: '',
-    poster: '',
+    name: 'A client’s experience',
+    summary: 'A client shares what they needed and how they felt about the work the team delivered.',
+    video: '/3.mp4',
+    poster: '/posters/3.jpg',
   },
   {
     id: 4,
-    name: 'Client Name',
-    role: 'Founder',
-    business: 'Distributor, Sukkur',
-    service: 'Digital Invoicing',
-    quote: 'Invoices take minutes now, and nothing slips through the cracks anymore.',
-    result: 'Zero lost invoices',
-    video: '',
-    poster: '',
+    name: 'A founder’s website project',
+    service: 'Website Development',
+    summary: 'A founder describes how the team understood the website requirements and earned repeat work on client projects.',
+    captions: [{ src: '/captions/4.en.vtt', lang: 'en', label: 'English translation' }],
+    video: '/4.mp4',
+    poster: '/posters/4.jpg',
   },
 ]
 
