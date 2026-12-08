@@ -145,7 +145,7 @@ export default function App() {
             index="01"
             label="Client stories"
             title={<>Real businesses. <span className="hl">Real results.</span></>}
-            text="Every film is a real client explaining the problem they had and how our solution changed the way they work."
+            text="Hear from clients about the software and websites we built for them."
           />
           <TestimonialCard item={featured} index={0} onPlay={setActive} featured />
           <div className="cards">

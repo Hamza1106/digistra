@@ -1,30 +1,15 @@
-import { useRef } from 'react'
-
 export default function TestimonialCard({ item, index, onPlay, featured = false }) {
-  const videoRef = useRef(null)
-
-  // Muted preview on hover (only if a video exists)
-  const startPreview = () => {
-    const v = videoRef.current
-    if (v) {
-      v.currentTime = 0
-      v.play().catch(() => {})
-    }
-  }
-  const stopPreview = () => videoRef.current?.pause()
-
   const num = String(index + 1).padStart(2, '0')
+  const attribution = [item.role, item.business].filter(Boolean).join(', ')
 
   return (
     <article
       className={`card reveal ${featured ? 'card-featured' : ''}`}
       style={{ '--d': `${index * 80}ms` }}
-      onMouseEnter={startPreview}
-      onMouseLeave={stopPreview}
     >
-      <button className="card-media" onClick={() => onPlay(item)} aria-label={`Play ${item.name}'s story`}>
-        {item.video ? (
-          <video ref={videoRef} src={item.video} poster={item.poster || undefined} muted loop playsInline preload="metadata" />
+      <button type="button" className="card-media" onClick={() => onPlay(item)} aria-label={`Watch ${item.name}`}>
+        {item.poster ? (
+          <img src={item.poster} alt="" loading={featured ? 'eager' : 'lazy'} />
         ) : (
           <div className="card-placeholder">
             <span className="big-num">{num}</span>
@@ -39,13 +24,13 @@ export default function TestimonialCard({ item, index, onPlay, featured = false 
       <div className="card-body">
         <div className="card-top">
           <span className="card-num">{num}</span>
-          <span className="result">{item.result}</span>
+          {item.result && <span className="result">{item.result}</span>}
         </div>
-        <p className="quote">“{item.quote}”</p>
+        <p className="quote">{item.summary}</p>
         <div className="card-foot">
           <h4>{item.name}</h4>
-          <span>{item.role}, {item.business}</span>
-          <span className="service">{item.service}</span>
+          {attribution && <span>{attribution}</span>}
+          {item.service && <span className="service">{item.service}</span>}
         </div>
       </div>
     </article>
